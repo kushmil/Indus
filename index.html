@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f5f7" id="meta-theme-color">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Expanded detailed Hinglish Notes on Harappan Sabhyata (Indus Valley Civilization) for competitive exams.">
+    <title>Harpa Sabhyata 🍃</title>
+
+    <!-- Dynamic PWA Manifest Link -->
+    <link rel="manifest" id="pwa-manifest">
+
+    <!-- CDNs -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/izitoast@1.4.0/dist/css/iziToast.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/izitoast@1.4.0/dist/js/iziToast.min.js"></script>
+
+    <style>
+        /* === CSS VARIABLES (iOS VIBE) === */
+        :root {
+            --bg: #f5f5f7;
+            --surface: rgba(255, 255, 255, 0.65);
+            --surface-solid: #ffffff;
+            --text-main: #1d1d1f;
+            --text-sec: #86868b;
+            --accent: #0a7ea4;
+            --accent-bg: #e8f4f8;
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.03);
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --nav-width: 280px;
+        }
+
+        [data-theme="dark"] {
+            --bg: #000000;
+            --surface: rgba(28, 28, 30, 0.65);
+            --surface-solid: #1c1c1e;
+            --text-main: #f5f5f7;
+            --text-sec: #a1a1a6;
+            --accent: #2997ff;
+            --accent-bg: #002b5e;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === GLOBAL RESET & TYPOGRAPHY === */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: var(--font-family); background-color: var(--bg); color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease; overflow-x: hidden; scroll-behavior: smooth;
+            padding-top: 80px; /* Space for sticky header */
+        }
+        h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+        p { line-height: 1.6; font-size: 0.95rem; color: var(--text-sec); margin-bottom: 12px; }
+        ul { list-style: none; }
+        li { margin-bottom: 8px; position: relative; padding-left: 20px; line-height: 1.5; color: var(--text-main); font-size: 0.95rem; }
+        li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        /* === GLASSMORPHISM UTILITIES === */
+        .glass {
+            background: var(--surface); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft);
+        }
+
+        /* === SPLASH SCREEN === */
+        #splash {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--bg);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.5s ease;
+        }
+        .splash-title { font-size: 2rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 20px;}
+        .loader { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        /* === HEADER === */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 20px;
+        }
+        .header-title { font-size: 1.2rem; font-weight: 600; }
+        .icon-btn {
+            background: transparent; border: none; font-size: 1.5rem; color: var(--text-main);
+            cursor: pointer; transition: transform 0.2s;
+        }
+        .icon-btn:active { transform: scale(0.9); }
+
+        /* === NAVIGATION DRAWER === */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.3); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            z-index: 1001; opacity: 0; visibility: hidden; transition: 0.3s ease;
+        }
+        #overlay.active { opacity: 1; visibility: visible; }
+        
+        #nav-drawer {
+            position: fixed; top: 0; left: -100%; width: var(--nav-width); height: 100vh;
+            background: var(--surface-solid); z-index: 1002; transition: left 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+            padding: 20px 0; overflow-y: auto; border-right: 1px solid var(--glass-border);
+        }
+        #nav-drawer.active { left: 0; }
+        .nav-header { padding: 0 20px 20px; font-size: 1.4rem; font-weight: 700; border-bottom: 1px solid var(--glass-border); margin-bottom: 10px; }
+        .nav-item {
+            padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 1rem;
+            color: var(--text-main); text-decoration: none; cursor: pointer; transition: background 0.2s;
+        }
+        .nav-item i { color: var(--accent); font-size: 1.2rem; }
+        .nav-item:active, .nav-item.active { background: var(--accent-bg); font-weight: 500; }
+
+        /* === MAIN CONTENT LAYOUT === */
+        main { padding: 0 20px 80px; max-width: 800px; margin: 0 auto; position: relative; }
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* === CARDS & COMPONENTS === */
+        .card { background: var(--surface-solid); border-radius: var(--border-radius-lg); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow-card); border: 1px solid var(--glass-border); }
+        .card-title { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 1.3rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        
+        .badge { display: inline-block; background: var(--accent-bg); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media(max-width: 500px) { .grid-2 { grid-template-columns: 1fr; } }
+        
+        .city-box { background: var(--bg); padding: 15px; border-radius: var(--border-radius-md); border: 1px solid var(--glass-border); cursor: pointer; transition: 0.2s ease; display: flex; align-items: center; justify-content: space-between;}
+        .city-box:active { transform: scale(0.97); }
+        .city-box span { font-weight: 600; }
+        
+        /* Tables */
+        .table-wrapper { overflow-x: auto; margin-top: 15px; border-radius: var(--border-radius-md); border: 1px solid var(--glass-border); }
+        table { width: 100%; min-width: 500px; border-collapse: collapse; background: var(--surface-solid); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--glass-border); font-size: 0.9rem; color: var(--text-main); }
+        th { background: var(--bg); font-weight: 600; }
+        
+        /* Exam Box */
+        .exam-box { background: linear-gradient(135deg, rgba(10,126,164,0.1) 0%, rgba(10,126,164,0.02) 100%); border-left: 4px solid var(--accent); padding: 15px; border-radius: 8px; margin-top: 15px; }
+
+        /* Search Bar */
+        .search-container { position: relative; margin-bottom: 20px; }
+        .search-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-sec); }
+        .search-container input { width: 100%; padding: 14px 14px 14px 40px; border-radius: var(--border-radius-md); border: 1px solid var(--glass-border); background: var(--surface-solid); color: var(--text-main); font-size: 1rem; outline: none; transition: 0.3s; }
+        .search-container input:focus { border-color: var(--accent); }
+
+        /* MCQ Styles */
+        .mcq-q { font-weight: 600; margin-bottom: 15px; font-size: 1.1rem; }
+        .mcq-options { display: flex; flex-direction: column; gap: 10px; }
+        .mcq-btn { background: var(--bg); border: 1px solid var(--glass-border); padding: 12px 15px; border-radius: 12px; text-align: left; font-size: 0.95rem; color: var(--text-main); cursor: pointer; transition: 0.2s; }
+        .mcq-btn:hover { background: var(--surface-solid); }
+        .mcq-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .mcq-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+        /* Progress Bar */
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 1005; transition: width 0.1s; }
+
+        /* Footer */
+        footer { text-align: center; padding: 30px 20px; color: var(--text-sec); font-size: 0.85rem; }
+
+        /* Floating Theme Toggle */
+        #theme-toggle-float { position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: var(--surface); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); display: flex; justify-content: center; align-items: center; z-index: 999; box-shadow: var(--shadow-card); cursor: pointer; color: var(--text-main); font-size: 1.2rem; }
+        #theme-toggle-float:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+        <div class="splash-title">Harpa Sabhyata 🍃</div>
+        <div class="loader">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Header -->
+    <header class="glass">
+        <button class="icon-btn" onclick="toggleNav()"><i class="ri-menu-2-line"></i></button>
+        <div class="header-title">Harpa Sabhyata 🍃</div>
+        <button class="icon-btn" onclick="toggleTheme()"><i class="ri-sun-line" id="theme-icon-top"></i></button>
+    </header>
+
+    <!-- Overlay & Nav Drawer -->
+    <div id="overlay" onclick="toggleNav()"></div>
+    <nav id="nav-drawer">
+        <div class="nav-header">Menu 📚</div>
+        <div id="nav-links">
+            <div class="nav-item active" onclick="navigate('home')"><i class="ri-home-4-line"></i> Home</div>
+            <div class="nav-item" onclick="navigate('full-notes')"><i class="ri-book-open-line"></i> Full Notes</div>
+            <div class="nav-item" onclick="navigate('cities')"><i class="ri-building-4-line"></i> Important Cities</div>
+            <div class="nav-item" onclick="navigate('planning')"><i class="ri-layout-grid-line"></i> Urban Planning</div>
+            <div class="nav-item" onclick="navigate('economy')"><i class="ri-coins-line"></i> Economy & Trade</div>
+            <div class="nav-item" onclick="navigate('religion')"><i class="ri-hand-heart-line"></i> Religion & Society</div>
+            <div class="nav-item" onclick="navigate('comparison')"><i class="ri-scales-3-line"></i> Phases Comparison</div>
+            <div class="nav-item" onclick="navigate('exam-points')"><i class="ri-pushpin-line"></i> Exam Points</div>
+            <div class="nav-item" onclick="navigate('revision')"><i class="ri-flashlight-line"></i> Ultra Short Revision</div>
+            <div class="nav-item" onclick="navigate('mcq')"><i class="ri-checkbox-circle-line"></i> MCQ Practice</div>
+        </div>
+    </nav>
+
+    <!-- Main Content (Enriched with detailed analysis) -->
+    <main>
+        
+        <!-- PAGE: HOME (enhanced with discovery & geographical extent) -->
+        <section id="home" class="page active">
+            <div class="card animate__animated animate__fadeInUp">
+                <span class="badge">🕰️ 3300–1300 BCE (up to 8000 BCE at Bhirrana)</span>
+                <h1 style="margin-bottom: 10px;">Indus Valley Civilization</h1>
+                <p>Welcome to the ultimate detailed notes on Harappan Sabhyata (Indus Valley Civilization). Specially curated for SSC, Railway, State PCS, and Group D exams. <strong>New research at Bhirrana (Haryana) suggests human habitation from 8000 BCE, making it one of the oldest civilizations.</strong></p>
+                <div class="exam-box">
+                    <strong>📍 Key Location:</strong> Basins of the Indus River and Ghaggar-Hakra River (Present-day North-East Afghanistan, Pakistan, and North-West India). Triangular area ~1.3 million sq. km.
+                </div>
+            </div>
+
+            <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                <h2 class="card-title"><i class="ri-history-line"></i> Discovery & Geography</h2>
+                <ul>
+                    <li><strong>First site:</strong> Harappa (1921) by Daya Ram Sahni; Mohenjo-Daro (1922) by R.D. Banerjee.</li>
+                    <li><strong>Announced by:</strong> John Marshall (DG ASI) in 1924.</li>
+                    <li><strong>Extreme points:</strong> North – Manda (J&K), South – Daimabad (Maharashtra), East – Alamgirpur (UP), West – Sutkagen-Dor (Balochistan).</li>
+                    <li><strong>Total sites:</strong> Over 1,052 settlements, 96 excavated.</li>
+                </ul>
+            </div>
+
+            <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                <h2 class="card-title"><i class="ri-history-line"></i> 3 Major Phases</h2>
+                <ul>
+                    <li><strong>Early Harappan Phase (3300–2600 BCE):</strong> formative, pre-urban phase. Hakra Ware culture.</li>
+                    <li><strong>Mature Harappan Phase (2600–1900 BCE):</strong> Urbanized, proper town planning, full development.</li>
+                    <li><strong>Late Harappan Phase (1900–1300 BCE):</strong> Decline phase, localized cultures like Cemetery H, Jhukar.</li>
+                </ul>
+                <button class="mcq-btn" style="margin-top:15px; width:100%; text-align:center; background:var(--accent); color:#fff;" onclick="navigate('full-notes')">Start Reading Notes 🚀</button>
+            </div>
+        </section>
+
+        <!-- PAGE: FULL NOTES (now detailed overview with key facts) -->
+        <section id="full-notes" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-mind-map"></i> Complete Overview (At a Glance)</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                    <span class="badge">Architecture & Grid System</span>
+                    <span class="badge">Seals & Script (Boustrophedon)</span>
+                    <span class="badge">Agriculture (Cotton, Wheat)</span>
+                    <span class="badge">Pashupati Mahadeva</span>
+                    <span class="badge">Bronze Age Metal (no Iron)</span>
+                    <span class="badge">Trade with Mesopotamia (Meluhha)</span>
+                    <span class="badge">Weights (Binary + Decimal)</span>
+                    <span class="badge">Dockyard at Lothal</span>
+                </div>
+                <p class="exam-box" style="margin-top:15px;"><strong>Largest site in India:</strong> Rakhigarhi (Haryana) – 350 hectares, larger than Mohenjo-Daro. DNA studies show indigenous continuity.</p>
+            </div>
+            <div class="card exam-box">
+                <h3><i class="ri-lightbulb-flash-line"></i> Did you know?</h3>
+                <p>The Indus script remains undeciphered. It was written boustrophedon (right to left, then left to right). About 400–600 symbols.</p>
+                <p><strong>Meluhha</strong> (Indus) merchants had villages in Mesopotamia; Sargon of Akkad mentioned Meluhhan ships.</p>
+            </div>
+            <div class="card">
+                <h3>📊 IVC at a Glance</h3>
+                <ul>
+                    <li><strong>Metals known:</strong> Copper, bronze, gold, silver. Iron NOT known.</li>
+                    <li><strong>Key animal:</strong> Humped bull (zebu), unicorn on seals.</li>
+                    <li><strong>Script:</strong> Pictographic, undeciphered.</li>
+                    <li><strong>Burials:</strong> North-South orientation, grave goods, coffin burial (Harappa), double burial (Lothal).</li>
+                    <li><strong>Water management:</strong> Dholavira had 16+ reservoirs, dams.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE: IMPORTANT CITIES (added detailed table) -->
+        <section id="cities" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-building-4-line"></i> Important Cities</h2>
+                <p>Tap on any city to see quick exam facts! Below is a detailed table.</p>
+                <div class="grid-2">
+                    <div class="city-box" onclick="showCityToast('Harappa')"><span>Harappa</span> <i class="ri-arrow-right-s-line"></i></div>
+                    <div class="city-box" onclick="showCityToast('Mohenjo-Daro')"><span>Mohenjo-Daro</span> <i class="ri-arrow-right-s-line"></i></div>
+                    <div class="city-box" onclick="showCityToast('Lothal')"><span>Lothal</span> <i class="ri-arrow-right-s-line"></i></div>
+                    <div class="city-box" onclick="showCityToast('Dholavira')"><span>Dholavira</span> <i class="ri-arrow-right-s-line"></i></div>
+                    <div class="city-box" onclick="showCityToast('Kalibangan')"><span>Kalibangan</span> <i class="ri-arrow-right-s-line"></i></div>
+                    <div class="city-box" onclick="showCityToast('Rakhigarhi')"><span>Rakhigarhi</span> <i class="ri-arrow-right-s-line"></i></div>
+                </div>
+
+                <!-- New detailed table -->
+                <div class="table-wrapper" style="margin-top:20px;">
+                    <table>
+                        <thead>
+                            <tr><th>City</th><th>River</th><th>Discoverer</th><th>Special Feature</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Harappa</td><td>Ravi</td><td>Daya Ram Sahni (1921)</td><td>6+6 granaries, coffin burial, stone dancing torso</td></tr>
+                            <tr><td>Mohenjo-Daro</td><td>Indus</td><td>R.D. Banerji (1922)</td><td>Great Bath, Dancing Girl (bronze), Pashupati seal</td></tr>
+                            <tr><td>Lothal</td><td>Bhogavo</td><td>S.R. Rao (1954)</td><td>Dockyard, rice husk, Persian Gulf seals, bead factory</td></tr>
+                            <tr><td>Dholavira</td><td>Luni</td><td>J.P. Joshi (1967)</td><td>3-part city, water reservoirs, signboard (10 symbols)</td></tr>
+                            <tr><td>Kalibangan</td><td>Ghaggar</td><td>Amlanand Ghosh</td><td>Ploughed field, fire altars, wooden plough, black bangles</td></tr>
+                            <tr><td>Rakhigarhi</td><td>Drishadvati</td><td>Amarendra Nath</td><td>Largest Indian site, DNA evidence, 7-room granary</td></tr>
+                            <tr><td>Chanhudaro</td><td>Indus</td><td>N.G. Majumdar</td><td>Only city without citadel, bead-making centre</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: URBAN PLANNING (expanded with Great Bath, drainage) -->
+        <section id="planning" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-layout-grid-line"></i> Urban Planning</h2>
+                <ul>
+                    <li><strong>Grid System:</strong> Streets cut at right angles (90°). Main roads 10.5 m wide.</li>
+                    <li><strong>Burnt Bricks:</strong> Standardized ratio 1:2:4, uniform across civilization.</li>
+                    <li><strong>Underground Drainage:</strong> Every house connected to street drains covered with stone slabs. Manholes for cleaning.</li>
+                    <li><strong>Citadel & Lower Town:</strong> Raised western part (public buildings), eastern part (residential). Exceptions: Dholavira (3 parts), Chanhudaro (no citadel).</li>
+                    <li><strong>Great Bath (Mohenjo-Daro):</strong> 14.5×7 m, waterproof with bitumen, used for ritual bathing.</li>
+                    <li><strong>Water management:</strong> Dholavira had 16 reservoirs, dams, and embankments.</li>
+                    <li><strong>House features:</strong> Courtyard, bathroom, private wells (Kalibangan).</li>
+                </ul>
+                <div class="exam-box">
+                    <strong>🛁 The Great Bath:</strong> Made waterproof with natural tar (bitumen). Steps on both sides. Changing rooms adjacent.
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: ECONOMY & TRADE (enriched with Meluhha, weights) -->
+        <section id="economy" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-coins-line"></i> Economy & Trade</h2>
+                <ul>
+                    <li><strong>Agriculture:</strong> Grew wheat, barley, mustard, sesame, and cotton (first to produce cotton – Greeks called it <em>Sindon</em>). Rice at Lothal.</li>
+                    <li><strong>Trade Network:</strong> Traded with Mesopotamia (Meluhha), Afghanistan, Iran. Mesopotamian texts mention Meluhhan villages at Lagash.</li>
+                    <li><strong>Imports:</strong> Gold (Afghanistan/Kolar), silver (Iran), copper (Rajasthan/Oman), lapis lazuli (Badakshan).</li>
+                    <li><strong>Exports:</strong> Cotton, carnelian beads, ivory, timber.</li>
+                    <li><strong>Weights:</strong> Cubical chert stones. Binary (1:2:4:8:16:32:64) for small, decimal for large. 16th ratio (13.63 g) became standard 'anna' system.</li>
+                    <li><strong>Seals:</strong> Steatite, used for trade marking. Over 2000 found.</li>
+                    <li><strong>No metallic money:</strong> Barter system prevailed.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE: RELIGION & SOCIETY (expanded with burial practices, deities) -->
+        <section id="religion" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-hand-heart-line"></i> Religion & Society</h2>
+                <ul>
+                    <li><strong>Mother Goddess:</strong> Terracotta figurines with plant emerging from uterus – fertility worship.</li>
+                    <li><strong>Pashupati Mahadeva:</strong> Seal with three-horned figure in yogic posture surrounded by elephant, tiger, rhino, buffalo (no lion).</li>
+                    <li><strong>Nature Worship:</strong> Peepal tree, unicorn, humped bull venerated.</li>
+                    <li><strong>Fire Altars:</strong> Found at Kalibangan, Lothal – ritual fire worship.</li>
+                    <li><strong>No Temples:</strong> Unlike Egypt, no monumental temples.</li>
+                    <li><strong>Burial Practices:</strong> North-South orientation, grave goods (pottery, ornaments). Coffin burial (Harappa), double burial (Lothal – male+female). Later phase: pot burials (Cemetery H).</li>
+                    <li><strong>Society:</strong> Egalitarian but citadel indicates elite. Possibly matriarchal (Mother Goddess prominence).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE: PHASES COMPARISON (now includes Pre-Harappan Mehrgarh) -->
+        <section id="comparison" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-scales-3-line"></i> Phases Comparison</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Phase</th><th>Timeline</th><th>Key Characteristics</th><th>Major Sites</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Pre-Harappan (Mehrgarh)</strong></td><td>7000–3300 BCE</td><td>Neolithic, early farming, cotton, barley</td><td>Mehrgarh</td></tr>
+                            <tr><td><strong>Early Harappan</strong></td><td>3300–2600 BCE</td><td>Formative urban, Hakra Ware, regional cultures</td><td>Harappa, Kalibangan</td></tr>
+                            <tr><td><strong>Mature Harappan</strong></td><td>2600–1900 BCE</td><td>Peak urbanism, standardized bricks, weights, international trade</td><td>Mohenjo-Daro, Dholavira, Lothal</td></tr>
+                            <tr><td><strong>Late Harappan</strong></td><td>1900–1300 BCE</td><td>De-urbanization, Cemetery H, Jhukar, migration eastward</td><td>Surkotada, Daimabad</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: EXAM POINTS (enhanced list with more facts) -->
+        <section id="exam-points" class="page">
+            <div class="search-container">
+                <i class="ri-search-line"></i>
+                <input type="text" id="exam-search" placeholder="Search facts (e.g., Largest site, River)..." onkeyup="filterExamPoints()">
+            </div>
+            <div class="card" id="exam-list">
+                <h2 class="card-title"><i class="ri-pushpin-line"></i> Exam Favourite Points</h2>
+                <ul id="exam-ul">
+                    <li>First site excavated: <strong>Harappa</strong> (by Daya Ram Sahni in 1921).</li>
+                    <li>Mohenjo-Daro excavated by: <strong>R.D. Banerjee</strong> (1922).</li>
+                    <li>Largest Site (Overall): <strong>Mohenjo-Daro</strong> (but Rakhigarhi now considered larger).</li>
+                    <li>Largest Site (in India): <strong>Rakhigarhi</strong> (Haryana) ~350 hectares.</li>
+                    <li>City without a citadel: <strong>Chanhudaro</strong>.</li>
+                    <li>Dockyard found at: <strong>Lothal</strong> (Gujarat).</li>
+                    <li>City divided into 3 parts: <strong>Dholavira</strong>.</li>
+                    <li>Evidence of ploughed field: <strong>Kalibangan</strong>.</li>
+                    <li>Bones of horse found at: <strong>Surkotada</strong> (late phase).</li>
+                    <li>Metals known: Copper, Bronze, Silver, Gold. (<strong>Iron was NOT known</strong>).</li>
+                    <li><strong>Cotton cultivation</strong> first in world at Mehrgarh (7000 BCE).</li>
+                    <li><strong>Meluhha</strong> = Indus region in Mesopotamian texts.</li>
+                    <li><strong>Great Bath</strong> dimensions: 14.5×7 m, depth 2.4 m.</li>
+                    <li><strong>Pashupati seal</strong> has no lion; animals: elephant, tiger, rhino, buffalo, deer at feet.</li>
+                    <li><strong>Script</strong>: Boustrophedon style, 400-600 symbols, undeciphered.</li>
+                    <li><strong>Binary weight system</strong>: 1:2:4:8:16:32:64; 16th = 13.63 g (anna system).</li>
+                    <li><strong>Fire altars</strong> found at Kalibangan & Lothal.</li>
+                    <li><strong>Mother Goddess</strong> figurines indicate fertility worship.</li>
+                    <li><strong>Water reservoirs</strong> at Dholavira: 16+.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE: ULTRA SHORT REVISION (enhanced with extra quick facts) -->
+        <section id="revision" class="page">
+            <div class="card" style="background: var(--accent); color: white;">
+                <h2 class="card-title" style="border-bottom-color: rgba(255,255,255,0.2);"><i class="ri-flashlight-fill"></i> 30-Second Revision</h2>
+                <ul style="color: white;">
+                    <li style="color:white;"><strong>Era:</strong> Bronze Age (3300–1300 BCE), roots in Mehrgarh 7000 BCE</li>
+                    <li style="color:white;"><strong>Script:</strong> Pictographic, Boustrophedon (undeciphered)</li>
+                    <li style="color:white;"><strong>Society:</strong> Matriarchal (likely) & Urban, egalitarian but elite in citadel</li>
+                    <li style="color:white;"><strong>Economy:</strong> Agrarian + International Trade (Meluhha)</li>
+                    <li style="color:white;"><strong>Key Crop:</strong> Cotton & Wheat (first cotton growers)</li>
+                    <li style="color:white;"><strong>Key Animal:</strong> Humped Bull (zebu), Unicorn on seals</li>
+                    <li style="color:white;"><strong>Metals used:</strong> Cu, bronze, Ag, Au – no Iron</li>
+                    <li style="color:white;"><strong>Major Sites:</strong> Harappa (granaries), Mohenjo-Daro (Great Bath), Lothal (dockyard), Dholavira (reservoirs)</li>
+                    <li style="color:white;"><strong>Decline Reasons:</strong> Climate change, floods, Aryan theory (debated), ecological imbalance</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PAGE: MCQ PRACTICE (unchanged) -->
+        <section id="mcq" class="page">
+            <div class="card">
+                <h2 class="card-title"><i class="ri-checkbox-circle-line"></i> MCQ Test</h2>
+                <p>Test your knowledge with these 10 exam-level questions.</p>
+                <div id="mcq-container">
+                    <!-- MCQs rendered via JS -->
+                </div>
+                <div id="mcq-score" style="display: none; margin-top: 20px; font-weight: bold; font-size: 1.2rem; text-align: center; color: var(--accent);"></div>
+                <button class="mcq-btn" style="margin-top:20px; width:100%; text-align:center; background:var(--accent); color:#fff; display:none;" id="mcq-retry" onclick="renderMCQs()">Retry Test 🔄</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Theme Toggle -->
+    <div id="theme-toggle-float" onclick="toggleTheme()">
+        <i class="ri-sun-fill" id="theme-icon-float"></i>
+    </div>
+
+    <footer>
+        Made for SSC / Railway / Group D Aspirants 💪<br>
+        <span style="font-size: 0.75rem; opacity: 0.6;">App version 2.0 (Expanded notes)</span>
+    </footer>
+
+    <!-- ==== JAVASCRIPT LOGIC (unchanged) ==== -->
+    <script>
+        /* === 1. PWA REGISTRATION (Blob Method) === */
+        const manifestData = {
+            "name": "Harappa Sabhyata",
+            "short_name": "Harappa",
+            "start_url": ".",
+            "display": "standalone",
+            "background_color": "#f5f5f7",
+            "theme_color": "#f5f5f7",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍃</text></svg>",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+        document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
+
+        const swCode = `
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
+            self.addEventListener('fetch', (e) => {
+                // Network first, simple fallback logic
+                e.respondWith(fetch(e.request).catch(() => new Response("App is offline. Data cached natively by browser.")));
+            });
+        `;
+        const swBlob = new Blob([swCode], { type: 'text/javascript' });
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob))
+                    .then(reg => console.log('SW Registered'))
+                    .catch(err => console.log('SW Registration failed: ', err));
+            });
+        }
+
+        /* Install Prompt */
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            setTimeout(() => {
+                iziToast.show({
+                    title: 'Install App 🍃',
+                    message: 'Add Harappa Sabhyata to your home screen.',
+                    position: 'bottomCenter',
+                    timeout: 10000,
+                    buttons: [
+                        ['<button>Install</button>', function (instance, toast) {
+                            deferredPrompt.prompt();
+                            instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                        }, true]
+                    ]
+                });
+            }, 5000);
+        });
+
+        /* Offline Detection */
+        window.addEventListener('offline', () => {
+            iziToast.warning({ title: 'Offline', message: 'You are viewing cached content.', position: 'topCenter' });
+        });
+        window.addEventListener('online', () => {
+            iziToast.success({ title: 'Online', message: 'Connection restored!', position: 'topCenter' });
+        });
+
+
+        /* === 2. SPLASH SCREEN LOGIC === */
+        window.onload = () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash');
+                splash.style.opacity = '0';
+                setTimeout(() => splash.style.display = 'none', 500);
+            }, 2500);
+            initTheme();
+            renderMCQs();
+        };
+
+        /* === 3. NAVIGATION & ROUTING === */
+        function toggleNav() {
+            document.getElementById('nav-drawer').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function navigate(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            // Remove active from links
+            document.querySelectorAll('.nav-item').forEach(link => link.classList.remove('active'));
+            
+            // Show target
+            document.getElementById(pageId).classList.add('active');
+            // Find the clicked nav-item and set active (if called from event)
+            if(event && event.currentTarget) event.currentTarget.classList.add('active');
+            else {
+                // fallback: set active based on pageId
+                document.querySelectorAll('.nav-item').forEach(link => {
+                    if(link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) link.classList.add('active');
+                });
+            }
+            
+            // Close nav
+            toggleNav();
+            window.scrollTo(0, 0);
+        }
+
+        /* === 4. THEME TOGGLE LOGIC === */
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcons(savedTheme);
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const target = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', target);
+            localStorage.setItem('theme', target);
+            
+            document.getElementById('meta-theme-color').content = target === 'dark' ? '#000000' : '#f5f5f7';
+            updateThemeIcons(target);
+            
+            // Haptic feedback simulation
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+
+        function updateThemeIcons(theme) {
+            const iconTop = document.getElementById('theme-icon-top');
+            const iconFloat = document.getElementById('theme-icon-float');
+            if(theme === 'dark') {
+                iconTop.className = 'ri-moon-line';
+                iconFloat.className = 'ri-moon-fill';
+            } else {
+                iconTop.className = 'ri-sun-line';
+                iconFloat.className = 'ri-sun-fill';
+            }
+        }
+
+        /* === 5. INTERACTIVE FEATURES === */
+
+        /* City Toasts (updated with more facts) */
+        const cityFacts = {
+            'Harappa': 'First excavated site (1921). Located on Ravi river. Found 6+6 granaries, coffin burial, stone dancing torso.',
+            'Mohenjo-Daro': '"Mound of Dead". Indus river. Great Bath, Great Granary, Dancing Girl statue, Pashupati seal.',
+            'Lothal': 'Manchester of Harappa. Dockyard found. Bhogava river in Gujarat. Rice husk, Persian Gulf seals.',
+            'Dholavira': 'Luni river. Unique water harnessing system (16 reservoirs). Divided in 3 parts, signboard.',
+            'Kalibangan': 'Ghaggar river. Black bangles, ploughed field, fire altars, camel bones, wooden plough.',
+            'Rakhigarhi': 'Largest Harappan site in India (Haryana). DNA evidence, 7-room granary.'
+        };
+
+        function showCityToast(city) {
+            if (navigator.vibrate) navigator.vibrate(30);
+            iziToast.show({
+                theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+                title: city,
+                message: cityFacts[city],
+                position: 'topCenter',
+                timeout: 5000,
+                progressBarColor: 'var(--accent)',
+                layout: 2
+            });
+        }
+
+        /* Scroll Progress */
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+
+        /* Search Exam Points */
+        function filterExamPoints() {
+            let input = document.getElementById('exam-search').value.toLowerCase();
+            let li = document.getElementById('exam-ul').getElementsByTagName('li');
+            for (let i = 0; i < li.length; i++) {
+                let txtValue = li[i].textContent || li[i].innerText;
+                li[i].style.display = txtValue.toLowerCase().indexOf(input) > -1 ? "" : "none";
+            }
+        }
+
+        /* === 6. MCQ LOGIC (identical) === */
+        const questions = [
+            { q: "1. Which is the largest site of Indus Valley Civilization in India?", options: ["Harappa", "Mohenjo-Daro", "Rakhigarhi", "Lothal"], ans: 2 },
+            { q: "2. The local name of Mohenjo-Daro is:", options: ["Mound of the Living", "Mound of the Great", "Mound of the Dead", "Mound of the Survivor"], ans: 2 },
+            { q: "3. The Indus Valley people traded with the:", options: ["Chinese", "Mesopotamians", "Parthians", "Romans"], ans: 1 },
+            { q: "4. Which metal was NOT known to the Indus Valley people?", options: ["Gold", "Silver", "Iron", "Copper"], ans: 2 },
+            { q: "5. An artificial brick dockyard was found at:", options: ["Lothal", "Kalibangan", "Dholavira", "Banawali"], ans: 0 },
+            { q: "6. The Indus Valley script was:", options: ["Brahmi", "Kharoshthi", "Boustrophedon (Undeciphered)", "Aramaic"], ans: 2 },
+            { q: "7. Which animal is missing on the Pashupati seal?", options: ["Elephant", "Tiger", "Lion", "Rhinoceros"], ans: 2 },
+            { q: "8. The Great Bath was discovered in:", options: ["Harappa", "Lothal", "Mohenjo-Daro", "Ropar"], ans: 2 },
+            { q: "9. Harappa is situated on the banks of the river:", options: ["Ganga", "Ravi", "Yamuna", "Sindhu"], ans: 1 },
+            { q: "10. The main occupation of the people of the Indus Valley Civilization was:", options: ["Agriculture", "Warfare", "Hunting", "Fishing"], ans: 0 }
+        ];
+
+        let mcqScore = 0;
+        let answered = 0;
+
+        function renderMCQs() {
+            mcqScore = 0; answered = 0;
+            const container = document.getElementById('mcq-container');
+            container.innerHTML = '';
+            document.getElementById('mcq-score').style.display = 'none';
+            document.getElementById('mcq-retry').style.display = 'none';
+
+            questions.forEach((item, qIndex) => {
+                let html = `<div class="card" style="box-shadow:none; border:1px solid var(--glass-border); padding:15px;" id="q-div-${qIndex}">
+                    <div class="mcq-q">${item.q}</div>
+                    <div class="mcq-options">`;
+                
+                item.options.forEach((opt, oIndex) => {
+                    html += `<button class="mcq-btn" onclick="checkAnswer(${qIndex}, ${oIndex})" id="btn-${qIndex}-${oIndex}">${opt}</button>`;
+                });
+                
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function checkAnswer(qIndex, oIndex) {
+            // Check if already answered
+            if(document.getElementById(`q-div-${qIndex}`).classList.contains('answered')) return;
+            document.getElementById(`q-div-${qIndex}`).classList.add('answered');
+
+            const correctIndex = questions[qIndex].ans;
+            
+            // Mark options
+            for(let i=0; i<4; i++) {
+                let btn = document.getElementById(`btn-${qIndex}-${i}`);
+                if(i === correctIndex) btn.classList.add('correct');
+                else if(i === oIndex && oIndex !== correctIndex) btn.classList.add('wrong');
+                btn.style.pointerEvents = 'none'; // disable further clicks
+            }
+
+            if(oIndex === correctIndex) {
+                mcqScore++;
+                iziToast.success({ title: 'Correct!', position: 'bottomCenter', timeout: 1500 });
+            } else {
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+                iziToast.error({ title: 'Wrong!', message: 'Check correct answer in green.', position: 'bottomCenter', timeout: 2000 });
+            }
+
+            answered++;
+            if(answered === questions.length) {
+                setTimeout(() => {
+                    document.getElementById('mcq-score').innerHTML = `🎉 You scored ${mcqScore} / 10`;
+                    document.getElementById('mcq-score').style.display = 'block';
+                    document.getElementById('mcq-retry').style.display = 'block';
+                    window.scrollTo(0, document.body.scrollHeight);
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
